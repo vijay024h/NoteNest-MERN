@@ -1,64 +1,115 @@
-# NoteNest — Online Notes Manager
+# NoteNest – Online Notes Manager
 
-A full-stack MERN application where users can create an account and privately create, view, edit, search, pin and delete their notes.
+A full-stack MERN application that allows users to securely create an account and manage their personal notes. Users can create, view, edit, search, pin and delete notes through a simple, responsive interface.
 
-> **Project status:** One-day MVP starter. Complete the Code0 activity log, run the test checklist, and add real screenshots/demo evidence before submitting this repository.
+**Project status:** Functional MERN MVP with authentication, personal note management, and MongoDB integration.
 
-## Problem statement
+**GitHub Repository:** [NoteNest-MERN](https://github.com/vijay024h/NoteNest-MERN)
 
-People often save quick ideas and reminders across different apps or files, making them difficult to organise and find. NoteNest provides one simple place for a user to keep personal notes. Each account sees only the notes it owns.
+---
 
-## Core features
+## Problem Statement
 
-- User signup and login with email and password.
-- Passwords are hashed with `bcryptjs` before they are stored.
-- JWT authentication protects all note endpoints.
-- Create, view, edit and delete notes.
-- Search notes by title or content.
-- Pin and unpin important notes.
-- Notes are scoped to the authenticated user's MongoDB ID.
-- Responsive React interface with loading and error states.
+People often save ideas, reminders and important information across different applications or files, making them difficult to organise and find.
 
-## User workflow
+NoteNest provides one simple platform where users can manage their personal notes. Each account can access only the notes associated with that account.
 
-1. A new user opens the app and creates an account.
-2. The backend validates the details, hashes the password and stores the user in MongoDB.
-3. The backend returns a signed JWT; the frontend uses it for authenticated API requests.
-4. The user creates and manages personal notes from the dashboard.
-5. The user can log out and later log in again to retrieve their saved notes.
-6. A second account has a separate collection of notes and cannot access the first account's notes through the API.
+## Features
 
-## Technology stack
+- **User Authentication:** Signup and login using email and password.
+- **Password Security:** Passwords are hashed using bcryptjs before storage.
+- **JWT Authentication:** JSON Web Tokens protect private note operations.
+- **Create Notes:** Add notes with a title and content.
+- **View Notes:** Display saved personal notes.
+- **Edit Notes:** Update existing notes.
+- **Delete Notes:** Remove unwanted notes.
+- **Search Notes:** Search by note title or content.
+- **Pin Notes:** Pin and unpin important notes.
+- **User Data Isolation:** Each user can access only their own notes.
+- **Responsive Interface:** React-based interface with loading and error handling.
 
-| Technology | Use |
+## Application Screenshots
+
+The following screenshots demonstrate the main features of NoteNest.
+
+### 1. Login Page
+
+![NoteNest Login](docs/screenshots/Login.png)
+
+### 2. Notes Dashboard
+
+![NoteNest Dashboard](docs/screenshots/Dashboard.png)
+
+### 3. Create and Edit Notes
+
+![Create and Edit Notes](docs/screenshots/Create-Edit.png)
+
+### 4. Pinned Notes
+
+![Pinned Notes](docs/screenshots/Pinned-notes.png)
+
+### 5. Search Notes
+
+![Search Notes](docs/screenshots/Search-note.png)
+
+## User Workflow
+
+1. A new user creates an account using their name, email and password.
+2. The backend validates the information and hashes the password using bcryptjs.
+3. The user logs in with their registered credentials.
+4. The backend generates a JWT for authentication.
+5. The authenticated user can create and manage personal notes.
+6. Notes are saved in MongoDB and remain available after logging out and logging in again.
+7. A different account has access only to its own notes.
+
+## Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| MongoDB | Store users and notes |
-| Express.js | Build REST API routes and middleware |
-| React.js | Build the user interface |
-| Node.js | Run the backend JavaScript server |
-| Mongoose | Define schemas and query MongoDB |
-| bcryptjs | Hash and compare passwords |
-| JSON Web Token (JWT) | Authenticate requests |
-| Vite | Run and build the React frontend |
+| MongoDB | Stores user and note information |
+| Express.js | Backend REST API |
+| React.js | Frontend user interface |
+| Node.js | Backend JavaScript runtime |
+| Mongoose | MongoDB schemas and database operations |
+| bcryptjs | Password hashing and comparison |
+| JSON Web Token (JWT) | User authentication |
+| Vite | Frontend development and production build |
+| CSS | Application styling |
 
-## Application architecture
+## Application Architecture
 
 ```mermaid
 flowchart TD
-    A[User in browser] --> B[React frontend]
-    B -->|JSON requests + Bearer JWT| C[Express REST API]
-    C --> D[Authentication middleware]
-    D --> E[Routes and controllers]
-    E --> F[Mongoose models]
+    A[User Browser] --> B[React Frontend]
+    B -->|API Requests with JWT| C[Express REST API]
+    C --> D[Authentication Middleware]
+    D --> E[Note Routes]
+    E --> F[Mongoose Models]
     F --> G[(MongoDB)]
 ```
 
-The frontend calls the backend using `client/src/api.js`. The backend is organised into route, middleware, model and database-configuration folders. The `protect` middleware verifies the JWT and places the authenticated user ID on the request. Note queries include that user ID so one account cannot read or modify another account's notes.
+The frontend communicates with the backend through `client/src/api.js`.
 
-## Project structure
+The backend is organised into routes, middleware, models and database configuration.
+
+The authentication middleware verifies the JWT and identifies the logged-in user. Note database operations are restricted using the authenticated user's ID to prevent access to another user's notes.
+
+## Project Structure
 
 ```text
 notenest-mern/
+│
+├── client/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── api.js
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── server/
 │   ├── config/
 │   │   └── db.js
@@ -73,80 +124,68 @@ notenest-mern/
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
-├── client/
-│   ├── src/
-│   │   ├── api.js
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── .env.example
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
+│
 ├── docs/
 │   └── screenshots/
+│       ├── Login.png
+│       ├── Dashboard.png
+│       ├── Create-Edit.png
+│       ├── Pinned-notes.png
+│       ├── Search-note.png
+│       └── README.md
+│
 ├── AI_DEVELOPMENT_LOG.md
 ├── TESTING_CHECKLIST.md
+├── .gitignore
 └── README.md
 ```
 
 ## Requirements
 
-- Node.js 20.19+ or 22.12+ (use a supported LTS release)
+Before running the project, make sure you have:
+
+- Node.js (20.19+ or 22.12+ recommended)
 - npm
-- MongoDB Atlas account or a local MongoDB server
+- MongoDB Community Server or MongoDB Atlas
 - Visual Studio Code
-- Code0 / CodeZero VS Code extension (required by the task brief)
 
-## Setup and installation
+## Installation and Setup
 
-### 1. Get the project
+### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_PUBLIC_GITHUB_REPOSITORY_URL>
-cd notenest-mern
+git clone https://github.com/vijay024h/NoteNest-MERN.git
+cd NoteNest-MERN
 ```
-
-Or download the ZIP and open the extracted `notenest-mern` folder in VS Code.
 
 ### 2. Configure MongoDB
 
-For MongoDB Atlas:
+NoteNest can use either a local MongoDB server or MongoDB Atlas.
 
-1. Create a free cluster.
-2. Create a database user and password.
-3. Add your current IP address to the Atlas IP access list.
-4. Select **Connect → Drivers → Node.js** and copy the connection string.
-5. Add the database name `notenest` to the connection string.
-
-Example format (replace the placeholders):
-
-```text
-mongodb+srv://YOUR_DB_USER:YOUR_DB_PASSWORD@YOUR_CLUSTER/notenest?retryWrites=true&w=majority
-```
-
-You can alternatively use a local MongoDB instance:
+**Local MongoDB connection:**
 
 ```text
 mongodb://127.0.0.1:27017/notenest
 ```
 
-### 3. Configure and run the backend
+**MongoDB Atlas:**
 
-Open a terminal in the project root:
+1. Create a MongoDB Atlas account and cluster.
+2. Create a database user.
+3. Configure network access for your IP address.
+4. Copy the MongoDB connection string.
+5. Use the database name `notenest` in the connection string.
+
+### 3. Configure the Backend
+
+Open a terminal in the project directory:
 
 ```bash
 cd server
-npm install
+npm ci
 ```
 
-Copy `server/.env.example` to `server/.env`.
-
-Windows Command Prompt:
-
-```bat
-copy .env.example .env
-```
+Create a `.env` file inside the `server` folder by copying `.env.example`.
 
 Windows PowerShell:
 
@@ -154,20 +193,16 @@ Windows PowerShell:
 Copy-Item .env.example .env
 ```
 
-Edit `server/.env`:
+Configure `server/.env`:
 
 ```env
 PORT=5000
 CLIENT_URL=http://localhost:5173
-MONGO_URI=your_mongodb_connection_string
+MONGO_URI=mongodb://127.0.0.1:27017/notenest
 JWT_SECRET=your_long_random_secret
 ```
 
-Generate a strong random JWT secret with:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
+Replace the JWT secret with a strong random value. Do not share or commit this file.
 
 Start the backend:
 
@@ -175,147 +210,149 @@ Start the backend:
 npm run dev
 ```
 
-Expected terminal messages:
+The backend should connect to MongoDB and run at:
 
 ```text
-MongoDB connected successfully
-NoteNest backend running at http://localhost:5000
+http://localhost:5000
 ```
 
-Check the health endpoint at `http://localhost:5000/api/health`.
+Health check:
 
-### 4. Configure and run the frontend
+```text
+http://localhost:5000/api/health
+```
 
-Open a **second terminal** at the project root:
+### 4. Configure the Frontend
+
+Open a second terminal at the project root:
 
 ```bash
 cd client
-npm install
+npm ci
 ```
 
-Copy `client/.env.example` to `client/.env` and set:
+Create `client/.env` by copying `.env.example`.
+
+Configure it as:
 
 ```env
 VITE_API_URL=http://localhost:5000
 ```
 
-Start React/Vite:
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite, normally `http://localhost:5173`.
+Open the URL displayed by Vite, normally:
 
-## API endpoints
+```text
+http://localhost:5173
+```
 
-| Method | Endpoint | Authentication | Purpose |
+### 5. Build the Frontend
+
+To check the production build:
+
+```bash
+npm run build
+```
+
+Vite generates the production files inside the `client/dist` folder.
+
+## API Endpoints
+
+| Method | Endpoint | Authentication | Description |
 |---|---|---|---|
-| POST | `/api/auth/signup` | Public | Create an account |
-| POST | `/api/auth/login` | Public | Log in |
-| GET | `/api/notes` | Required | Get the current user's notes |
+| POST | `/api/auth/signup` | Public | Register a new user |
+| POST | `/api/auth/login` | Public | Authenticate a user |
+| GET | `/api/notes` | Required | Get personal notes |
 | POST | `/api/notes` | Required | Create a note |
-| PUT | `/api/notes/:id` | Required | Edit a note |
+| PUT | `/api/notes/:id` | Required | Update a note |
 | PATCH | `/api/notes/:id/pin` | Required | Pin or unpin a note |
 | DELETE | `/api/notes/:id` | Required | Delete a note |
 | GET | `/api/health` | Public | Check backend status |
 
-Protected requests use this HTTP header:
+Protected API requests use the following header:
 
 ```text
 Authorization: Bearer YOUR_JWT_TOKEN
 ```
 
-## Validation and error handling
+## Validation and Error Handling
 
-- Signup requires a name, email and password; the email format is checked and the password must contain at least six characters.
+- Signup requires a name, email and password.
+- Email format is validated.
+- Passwords must contain at least six characters.
 - Duplicate email registration is rejected.
-- Login returns an authentication error for invalid credentials.
-- Note creation and editing require a non-empty title.
-- Note IDs are checked before database operations.
-- Missing or invalid JWTs are rejected by authentication middleware.
-- Database/model errors are passed to the Express error handler and returned as JSON messages.
-- The frontend API helper displays a useful message when the backend cannot be reached or an API request fails.
+- Login checks the supplied email and password.
+- Note creation and editing require a title.
+- Note IDs are validated before database operations.
+- Protected routes reject missing or invalid authentication tokens.
+- API errors are handled and useful messages are displayed in the frontend.
 
-## Testing and debugging
+## Testing and Verification
 
-Follow [`TESTING_CHECKLIST.md`](./TESTING_CHECKLIST.md). Record the date and actual result for each test. Test at least:
+The following major workflows have been manually tested:
 
-- Signup, duplicate signup, login and incorrect password.
-- Creating, reading, editing, pinning and deleting notes.
-- Accessing protected routes without a token.
-- Data isolation between two different accounts.
-- Reloading the page and logging out/in again.
-- Invalid input and backend/database connection errors.
+- User signup and login.
+- Duplicate registration and invalid login.
+- Creating, editing and deleting notes.
+- Pinning and unpinning notes.
+- Searching notes.
+- Accessing notes using a second user account.
+- Logging out and logging in again.
+- Checking that notes remain available after refreshing the page.
 
-Do not mark a test as passed unless you have run it and observed the expected result.
+The frontend production build was also tested successfully using `npm run build`.
 
-## AI development experience — Code0 / CodeZero
+For additional test cases and results, see [TESTING_CHECKLIST.md](./TESTING_CHECKLIST.md).
 
-The task brief requires the Code0 VS Code extension. Install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=frigga.code0), sign in, add this local repository to its workspace, and connect one of the supported coding agents or its OpenRouter option before starting agent-assisted work.
+These checks represent manual testing and a successful build, not a complete automated test suite or security audit.
 
-**Important:** The entries below are the four Code0 activities planned for this project. After performing each activity, replace the prompts/placeholders with what actually happened. Do not submit this README with uncompleted placeholders or claim Code0 generated or changed code unless you verified that it did.
+## AI-Assisted Development – Code0
 
-| Activity | What to ask Code0 to do | What I independently verify | Actual outcome to record |
-|---|---|---|---|
-| 1. Understand the application | Explain the frontend/backend structure, signup-to-login flow, JWT verification and how a note is linked to its owner. Ask for file references and request no code changes. | Open the referenced files and trace the request flow yourself. | `[Record the actual explanation, useful file references and what you learned.]` |
-| 2. Review authentication and validation | Review signup/login for missing validation, duplicate email handling, password hashing and JWT mistakes. Ask for a plan before changes. | Test valid signup, duplicate signup, wrong password, missing fields and password hashing in MongoDB. | `[Record the actual suggestion, accepted changes and test result.]` |
-| 3. Review notes CRUD and ownership | Trace create/read/update/delete/pin operations. Ask Code0 to check whether every note query is scoped to the logged-in user. | Use two accounts and try to access or edit the other account's note. Verify the API response and MongoDB records. | `[Record the actual findings, changes and isolation-test result.]` |
-| 4. Debugging, tests and documentation | Ask Code0 to review error handling and propose a compact test checklist; ask it to review README clarity. | Run the tests in `TESTING_CHECKLIST.md`, inspect API status codes/responses, and verify the documented commands. | `[Record the actual bug/findings, fix, independent verification and final result.]` |
+Code0 / CodeZero was used during the development and review of NoteNest.
 
-A detailed record template is available in [`AI_DEVELOPMENT_LOG.md`](./AI_DEVELOPMENT_LOG.md). Keep a few screenshots of Code0 prompts/plans or its relevant output as evidence if permitted by your evaluator.
+AI assistance included:
 
-## Screenshots and demonstration
+- Understanding the project structure and application workflow.
+- Reviewing authentication and security-related implementation.
+- Reviewing CRUD operations and user-specific note access.
+- Reviewing code quality, possible issues and documentation.
 
-Add your own screenshots to `docs/screenshots/` after running the application. Suggested captures:
+AI-generated suggestions and findings were reviewed independently. Application changes and tests were checked before being accepted.
 
-1. `signup.png` — account registration screen.
-2. `login.png` — login screen.
-3. `dashboard.png` — notes dashboard with saved notes.
-4. `note-editor.png` — create or edit note view.
-5. `code0-activity.png` — Code0 activity or plan (optional evidence).
+The detailed activity records, findings and verification notes are documented in [AI_DEVELOPMENT_LOG.md](./AI_DEVELOPMENT_LOG.md).
 
-Then embed the images here, for example:
+Code0 was used as a development assistant; the final implementation and verification remain the developer's responsibility.
 
-```markdown
-![NoteNest dashboard](docs/screenshots/dashboard.png)
-```
+## Known Limitations
 
-**Live demo:** `[Add a deployed application URL if you deploy it]`
-**Demo video:** `[Add a short screen-recording link if you create one]`
-**Public GitHub repository:** `[Add your public GitHub URL after pushing the project]`
+NoteNest is an academic MVP and is not intended as a production-ready service.
 
-A deployment is optional unless your evaluator separately asks for a hosted application. A working local demonstration plus screenshots or a short recording can document the MVP.
+Current limitations include:
 
-## GitHub submission
+- No password reset or email verification.
+- No Google or social login.
+- No file attachments or collaborative note editing.
+- JWT is stored in browser localStorage.
+- Authentication rate limiting and additional production security measures are not implemented.
+- No automated unit or integration test suite.
 
-1. Create a **public** repository on GitHub named `notenest-mern`.
-2. Do not initialize the remote repository with another README if this local project already has one.
-3. From the project root, run:
+Possible future improvements include password recovery, email verification, stronger security controls, automated testing and deployment.
 
-```bash
-git init
-git add .
-git status
-git commit -m "Initial commit: NoteNest MERN notes manager"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/notenest-mern.git
-git push -u origin main
-```
+## Future Scope
 
-4. Replace `YOUR_USERNAME` with your GitHub username.
-5. Open the public repository in a browser and confirm the README and files are visible.
-6. Confirm no `.env`, MongoDB password, JWT secret or other credential has been committed. Only `.env.example` files should be in the repository.
-7. Replace the GitHub and demo placeholders above with real links.
-
-## Known limitations
-
-- This is a learning/MVP project, not a production-ready service.
-- JWTs are stored in browser `localStorage`; this is simpler for a demonstration but is more exposed to browser-side script compromise than a carefully configured HttpOnly-cookie session.
-- There is no password reset, email verification, social login, collaboration, file attachment or rich-text editor.
-- The included validation is suitable for the MVP; production deployment should add stronger rate limiting, security headers, stricter input policy, HTTPS, secure session handling, monitoring and managed secret storage.
-- A MongoDB Atlas account and network access configuration are required when using Atlas.
+- Add password reset and email verification.
+- Introduce categories and tags for notes.
+- Add rich-text editing.
+- Support file attachments.
+- Develop a mobile-friendly application.
+- Deploy the application using cloud services.
 
 ## Author
 
-`[Add your name and contact/profile link if required by your submission.]`
+Vijay B H
+Repository: https://github.com/vijay024h/NoteNest-MERN
