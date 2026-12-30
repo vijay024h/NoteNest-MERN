@@ -1,58 +1,195 @@
 # Code0 / CodeZero Development Activity Log
 
-Use this document while developing NoteNest. The assignment asks for 3–5 specific activities where Code0 was used. Complete at least three entries with truthful details from your own Code0 sessions. Four activities are provided below.
+**Project:** NoteNest – Online Notes Manager  
+**Technology:** MERN Stack  
+**AI Development Tool:** Code0 / CodeZero  
+**Connected Provider:** GitHub Copilot  
+**Agent:** Code-Zero  
+**Mode:** Standard
 
-Do not copy an AI-generated claim into this log unless you actually performed the task. Keep the actual prompt or a faithful summary, note what Code0 suggested, and write what you independently checked.
+This document records the use of Code0 during the development and review of NoteNest. Code0 was used to understand the application, review authentication, inspect note management and identify possible improvements.
 
-## Activity 1 — Understand the existing codebase
+The suggestions provided by Code0 were reviewed independently before accepting changes or conclusions.
 
-- **Date:** `[YYYY-MM-DD]`
-- **Code0 mode/provider:** `[Record the mode and connected agent/provider.]`
+---
+
+## Activity 1 — Understanding the Existing Codebase
+
+- **Date:** 2026-12-29
+- **Code0 mode/provider:** Code-Zero Agent with GitHub Copilot, Standard mode.
 - **Prompt used:**
-  > Explain this NoteNest repository. Trace signup, login, JWT verification and how the notes API uses the authenticated user ID. List the important files and explain the request flow. Do not edit any files.
-- **Code0 assistance:** `[What it explained, files it identified, diagrams/plans it gave.]`
-- **Independent verification:** `[Files you opened and how you confirmed the explanation.]`
-- **Outcome:** `[What you understood or corrected.]`
-- **Evidence:** `[Optional screenshot filename or session reference.]`
 
-## Activity 2 — Authentication and input validation review
+  > Explain the NoteNest repository structure and trace the signup, login, JWT authentication and notes management workflow. Identify the important frontend and backend files. Do not make any code changes.
 
-- **Date:** `[YYYY-MM-DD]`
-- **Code0 mode/provider:** `[Record the mode and connected agent/provider.]`
+- **Code0 assistance:**
+
+  Code0 helped explain the overall project structure and the responsibilities of the frontend and backend.
+
+  It identified the React application, API communication file, Express routes, authentication middleware, Mongoose models and database configuration.
+
+  It also helped explain how the frontend communicates with the backend and how authentication is used for protected note operations.
+
+- **Changes accepted:** No code changes.
+- **Independent verification:**
+
+  Opened and reviewed the relevant React components, API helper, authentication routes, middleware, note routes and database models.
+
+- **Outcome:**
+
+  Understood the application's request flow, project organisation and the connection between the frontend, backend and MongoDB.
+
+- **Evidence:** Code0 session and repository review.
+
+---
+
+## Activity 2 — Authentication and Security Review
+
+- **Date:** 2026-12-29
+- **Code0 mode/provider:** Code-Zero Agent with GitHub Copilot, Standard mode.
 - **Prompt used:**
-  > Review signup and login for validation gaps, duplicate-email handling, password storage and JWT behavior. First explain the risks and propose a small plan. Do not change files until I approve the plan.
-- **Code0 assistance:** `[Actual findings and suggestions.]`
-- **Changes accepted:** `[List files changed, or write “No changes needed”.]`
-- **Independent verification:** `[Test valid signup, duplicate email, missing fields, incorrect password, and confirm only a password hash is stored.]`
-- **Outcome:** `[Pass/fail and any remaining issue.]`
-- **Evidence:** `[Optional screenshot filename or session reference.]`
 
-## Activity 3 — Notes CRUD and user data isolation
+  > Review the authentication implementation for password security, JWT handling, input validation, duplicate email registration and possible security issues. Explain the findings and recommend improvements before making changes.
 
-- **Date:** `[YYYY-MM-DD]`
-- **Code0 mode/provider:** `[Record the mode and connected agent/provider.]`
+- **Code0 assistance:**
+
+  Code0 reviewed the signup and login implementation and identified the following points:
+
+  1. Passwords are hashed using bcryptjs before being stored.
+  2. Password comparison is performed during login.
+  3. JWT authentication includes token verification and expiry.
+  4. Duplicate email registration is handled.
+  5. Authentication rate limiting is not implemented.
+  6. The minimum password length is six characters.
+  7. Additional production-level security improvements could be introduced.
+
+  It also highlighted the importance of using a strong JWT secret instead of leaving an example secret unchanged.
+
+- **Changes accepted:** No authentication code changes were made as part of this review.
+- **Independent verification:**
+
+  Reviewed the authentication routes and checked the existing password hashing, password comparison and JWT implementation.
+
+  Manually tested signup, login, invalid credentials and duplicate registration.
+
+- **Outcome:**
+
+  The existing authentication workflow was retained for the academic MVP. Rate limiting and stronger production-level security controls remain future improvements.
+
+- **Evidence:** Code0 authentication and security review.
+
+---
+
+## Activity 3 — Notes CRUD and User Data Isolation
+
+- **Date:** 2026-12-29
+- **Code0 mode/provider:** Code-Zero Agent with GitHub Copilot, Standard mode.
 - **Prompt used:**
-  > Trace the create, list, update, pin and delete note endpoints. Check whether every database operation is restricted to the authenticated user's ID. Identify any cross-user access risk and propose a minimal fix.
-- **Code0 assistance:** `[Actual analysis or implementation suggestions.]`
-- **Changes accepted:** `[List files changed, or write “No changes needed”.]`
-- **Independent verification:** `[Create accounts A and B. Create a note as A. Sign in as B and verify B cannot read, edit, pin or delete A's note.]`
-- **Outcome:** `[Actual results.]`
-- **Evidence:** `[Optional screenshot filename or session reference.]`
 
-## Activity 4 — Debugging, testing and README review
+  > Review the NoteNest notes management implementation. Trace create, read, update, delete, pin and unpin operations. Check whether every database operation is restricted to the authenticated user's ID. Identify possible cross-user access issues. Do not make changes.
 
-- **Date:** `[YYYY-MM-DD]`
-- **Code0 mode/provider:** `[Record the mode and connected agent/provider.]`
+- **Code0 assistance:**
+
+  Code0 inspected the React frontend, Express note routes, authentication middleware and Mongoose note model.
+
+  It confirmed the implementation of:
+
+  - Creating notes through the POST endpoint.
+  - Viewing notes through the GET endpoint.
+  - Editing notes through the PUT endpoint.
+  - Deleting notes through the DELETE endpoint.
+  - Pinning and unpinning notes through the PATCH endpoint.
+  - Searching notes by title and content on the frontend.
+
+  Code0 found that note queries were scoped using the authenticated user's ID, helping prevent one user from accessing another user's notes.
+
+  It also identified a small interface issue: the Pinned Notes sidebar item was initially not interactive.
+
+- **Changes accepted:**
+
+  The sidebar navigation was improved manually in `client/src/App.jsx` to allow switching between All Notes and Pinned Notes.
+
+  No backend changes were made based on this review.
+
+- **Independent verification:**
+
+  Manually tested note creation, editing, deletion, pinning, unpinning and searching.
+
+  Tested with two different user accounts to check that each account displayed its own notes.
+
+- **Outcome:**
+
+  The main notes management operations worked correctly during manual testing. The pinned notes navigation issue was also addressed.
+
+- **Evidence:** Code0 notes CRUD and ownership review.
+
+---
+
+## Activity 4 — Debugging, Build Verification and Documentation Review
+
+- **Date:** 2026-12-30
+- **Code0 mode/provider:** Code-Zero Agent with GitHub Copilot, Standard mode.
 - **Prompt used:**
-  > Review the project for likely runtime errors and missing error handling. Suggest test cases for API validation, missing/expired JWT, invalid note ID, database failure and frontend network failure. Review the README commands for consistency. Do not claim a test passed unless it was run.
-- **Code0 assistance:** `[Actual bugs/findings, suggested tests or documentation improvements.]`
-- **Changes accepted:** `[List fixes and files changed.]`
-- **Independent verification:** `[Commands run, API requests made, test observations and build result.]`
-- **Outcome:** `[Actual result and known remaining limitations.]`
-- **Evidence:** `[Optional screenshot filename or session reference.]`
+
+  > Review the NoteNest project for possible runtime errors, build issues, missing validation and documentation problems. Identify improvements and explain how I can independently verify them. Do not make changes without approval.
+
+- **Code0 assistance:**
+
+  Code0 identified several possible improvements during its review:
+
+  1. The frontend build script needed correction.
+  2. Authentication rate limiting was not implemented.
+  3. Some malformed requests could receive better error handling.
+  4. The project could benefit from automated tests.
+  5. Additional production-level security improvements were recommended.
+
+  A separate Code0 review also identified that the frontend build script used `vite` instead of `vite build`.
+
+- **Changes accepted:**
+
+  The frontend build script was manually corrected in `client/package.json`:
+
+  `vite` was replaced with `vite build` for the build command.
+
+  The README and screenshots documentation were also updated manually during the project completion process.
+
+- **Independent verification:**
+
+  Executed the following commands:
+
+  - `npm ci` inside the client folder.
+  - `npm ci` inside the server folder.
+  - `npm run build` inside the client folder.
+
+  The production build completed successfully.
+
+  Also manually checked the main application workflows and reviewed the GitHub repository after pushing the project.
+
+- **Outcome:**
+
+  The frontend production build completed successfully, and the project documentation and GitHub repository were updated.
+
+  Automated testing, rate limiting and additional production security improvements remain future work.
+
+- **Evidence:** Code0 review findings, successful Vite build output and GitHub repository.
+
+---
 
 ## Reflection
 
-- **What Code0 helped me do faster:** `[Your own reflection.]`
-- **What I had to verify or correct myself:** `[Your own reflection.]`
-- **What I learned about the MERN application:** `[Your own reflection.]`
+### What Code0 helped me do faster
+
+Code0 helped me understand the project structure, review authentication, trace the notes management workflow and identify possible code quality and security improvements.
+
+### What I had to verify or correct myself
+
+I independently reviewed the suggested findings, tested the application using different accounts and checked the frontend build. I also made the frontend build script and pinned notes navigation improvements manually.
+
+### What I learned about the MERN application
+
+I learned how React communicates with an Express backend, how JWT authentication protects API routes, how bcryptjs handles password hashing and how Mongoose connects application data with MongoDB.
+
+I also understood the importance of checking user ownership when performing database operations and verifying AI-generated suggestions instead of accepting them without testing.
+
+---
+
+**Final Note:** Code0 was used as a development and review assistant. Its findings were independently checked, and the final implementation and testing decisions were made by the developer.
